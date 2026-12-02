@@ -1,9 +1,13 @@
 
 (() => {
+
     "use strict";
 
     const $ = s => document.querySelector(s);
-    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const RM = matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     const clamp = (v, min, max) =>
         Math.max(min, Math.min(max, v));
@@ -11,7 +15,7 @@
     $("#yr").textContent = new Date().getFullYear();
 
     /* =====================================
-       BACKGROUND STARS AND PARTICLES
+       BACKGROUND STARS
     ===================================== */
 
     const sc = $("#stars");
@@ -41,30 +45,33 @@
 
     let motionActive = false;
 
-    const stars = Array.from({ length: 260 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        z: Math.random() * 0.9 + 0.1,
-        p: Math.random() * 6
-    }));
+    const stars = Array.from(
+        { length: 260 },
+        () => ({
+            x: Math.random(),
+            y: Math.random(),
+            z: Math.random() * 0.9 + 0.1,
+            p: Math.random() * 6
+        })
+    );
 
     function fit() {
 
-        W = window.innerWidth;
-        H = window.innerHeight;
+        W = innerWidth;
+        H = innerHeight;
 
         sc.width = fc.width = W;
         sc.height = fc.height = H;
 
     }
 
-    window.addEventListener("resize", fit);
+    addEventListener("resize", fit);
 
     fit();
 
-    /* Desktop mouse movement */
+    /* Desktop cursor motion */
 
-    window.addEventListener("pointermove", e => {
+    addEventListener("pointermove", e => {
 
         if (
             !motionActive &&
@@ -79,6 +86,8 @@
 
     });
 
+    /* Particle effects */
+
     function spark(x, y, n = 16, color) {
 
         if (RM) return;
@@ -89,69 +98,84 @@
             const v = 0.4 + Math.random() * 1.8;
 
             parts.push({
+
                 x,
                 y,
+
                 vx: Math.cos(a) * v,
                 vy: Math.sin(a) * v,
+
                 l: 1,
+
                 c: color || colors[
                     Math.floor(Math.random() * colors.length)
                 ]
+
             });
 
         }
 
     }
 
-    window.addEventListener("pointerdown", e => {
+    addEventListener("pointerdown", e => {
 
         spark(e.clientX, e.clientY);
 
     });
+
+    /* Background animation */
 
     function drawSky(t) {
 
         mx += (targetX - mx) * 0.08;
         my += (targetY - my) * 0.08;
 
-        sx.clearRect(0, 0, W, H);
+        if (sx) {
 
-        stars.forEach(s => {
+            sx.clearRect(0, 0, W, H);
 
-            const strength = 110;
+            stars.forEach(s => {
 
-            const x =
-                ((s.x * W - mx * strength * s.z) % W + W) % W;
+                const strength = 110;
 
-            const y =
-                ((s.y * H - my * strength * s.z) % H + H) % H;
+                const x =
+                    ((s.x * W - mx * strength * s.z) % W + W) % W;
 
-            sx.globalAlpha = RM
-                ? 0.75
-                : 0.35 + 0.65 * Math.abs(
-                    Math.sin(t * 0.001 * s.z + s.p)
+                const y =
+                    ((s.y * H - my * strength * s.z) % H + H) % H;
+
+                sx.globalAlpha = RM
+                    ? 0.75
+                    : 0.35 + 0.65 * Math.abs(
+                        Math.sin(t * 0.001 * s.z + s.p)
+                    );
+
+                sx.fillStyle =
+                    s.z > 0.8 ? "#BFD4FF" : "#ffffff";
+
+                sx.beginPath();
+
+                sx.arc(
+                    x,
+                    y,
+                    s.z * 1.3,
+                    0,
+                    Math.PI * 2
                 );
 
-            sx.fillStyle =
-                s.z > 0.8 ? "#BFD4FF" : "#ffffff";
+                sx.fill();
 
-            sx.beginPath();
+            });
 
-            sx.arc(
-                x,
-                y,
-                s.z * 1.3,
-                0,
-                Math.PI * 2
-            );
+        }
 
-            sx.fill();
+        if (fx) {
 
-        });
+            fx.clearRect(0, 0, W, H);
 
-        fx.clearRect(0, 0, W, H);
+            fx.globalCompositeOperation = "lighter";
 
-        fx.globalCompositeOperation = "lighter";
+        }
 
         for (let i = parts.length - 1; i >= 0; i--) {
 
@@ -172,25 +196,31 @@
             if (q.l <= 0) {
 
                 parts.splice(i, 1);
+
                 continue;
 
             }
 
-            fx.globalAlpha = Math.min(0.75, q.l * 0.75);
+            if (fx) {
 
-            fx.fillStyle = q.c;
+                fx.globalAlpha =
+                    Math.min(0.75, q.l * 0.75);
 
-            fx.beginPath();
+                fx.fillStyle = q.c;
 
-            fx.arc(
-                q.x,
-                q.y,
-                1.6 * Math.min(1, q.l) + 0.4,
-                0,
-                Math.PI * 2
-            );
+                fx.beginPath();
 
-            fx.fill();
+                fx.arc(
+                    q.x,
+                    q.y,
+                    1.6 * Math.min(1, q.l) + 0.4,
+                    0,
+                    Math.PI * 2
+                );
+
+                fx.fill();
+
+            }
 
         }
 
@@ -400,7 +430,7 @@
     ];
 
     /* =====================================
-       RENDER PROJECT CONTENT
+       PROJECT DEMOS
     ===================================== */
 
     function demoHTML(p) {
@@ -408,14 +438,21 @@
         if (!p.demo) return "";
 
         return `
+
             <div class="demo">
 
-                <h4>${p.demo.h} (illustrative)</h4>
+                <h4>
+                    ${p.demo.h} (illustrative)
+                </h4>
 
                 ${p.demo.c.map(c => `
+
                     <label>
+
                         ${c[0]}
+
                         <span class="vv"></span>
+
                     </label>
 
                     <input
@@ -425,14 +462,20 @@
                         value="${c[3]}"
                         aria-label="${c[0]}"
                     >
+
                 `).join("")}
 
                 <span class="state"></span>
 
             </div>
+
         `;
 
     }
+
+    /* =====================================
+       PROJECT CONTENT
+    ===================================== */
 
     function renderProject(p, root) {
 
@@ -451,18 +494,24 @@
             </ul>
 
             <div class="chips">
+
                 ${p.k.map(x => `<span>${x}</span>`).join("")}
+
             </div>
 
             ${p.g ? `
+
                 <a
                     class="link"
                     href="${p.g}"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
+
                     View on GitHub
+
                 </a>
+
             ` : ""}
 
             ${demoHTML(p)}
@@ -475,9 +524,11 @@
                 ...root.querySelectorAll("input")
             ];
 
-            const values = root.querySelectorAll(".vv");
+            const values =
+                root.querySelectorAll(".vv");
 
-            const result = root.querySelector(".state");
+            const result =
+                root.querySelector(".state");
 
             function update() {
 
@@ -493,6 +544,7 @@
                 });
 
                 result.textContent = label;
+
                 result.style.background = color;
 
             }
@@ -520,10 +572,12 @@
 
     projects.forEach((project, index) => {
 
-        const button = document.createElement("button");
+        const button =
+            document.createElement("button");
 
         button.className = "tab";
         button.type = "button";
+
         button.setAttribute("role", "tab");
 
         button.innerHTML = `
@@ -582,21 +636,22 @@
 
     });
 
-    /* =====================================
-       DRAGGABLE PROJECT WINDOWS
-    ===================================== */
-
     function bringToFront(element) {
 
         element.style.zIndex = ++zIndex;
 
     }
 
+    /* =====================================
+       DRAGGABLE POP-UP WINDOWS
+    ===================================== */
+
     function openWindow(key, title, content, x, y) {
 
         if (windows[key]) {
 
             bringToFront(windows[key]);
+
             return;
 
         }
@@ -617,7 +672,9 @@
                     type="button"
                     aria-label="Close ${title}"
                 >
+
                     Close
+
                 </button>
 
             </div>
@@ -647,7 +704,7 @@
 
         windows[key] = win;
 
-        win.querySelector("button").onclick = e => {
+        win.querySelector(".bar button").onclick = e => {
 
             e.stopPropagation();
 
@@ -674,6 +731,7 @@
             if (e.target.closest("button")) return;
 
             const rect = win.getBoundingClientRect();
+
             const bounds = space.getBoundingClientRect();
 
             const offsetX = e.clientX - rect.left;
@@ -684,21 +742,29 @@
             bar.onpointermove = m => {
 
                 win.style.left = clamp(
+
                     m.clientX - bounds.left - offsetX,
+
                     0,
+
                     Math.max(
                         0,
                         space.clientWidth - win.offsetWidth
                     )
+
                 ) + "px";
 
                 win.style.top = clamp(
+
                     m.clientY - bounds.top - offsetY,
+
                     0,
+
                     Math.max(
                         0,
                         space.clientHeight - win.offsetHeight
                     )
+
                 ) + "px";
 
             };
@@ -710,6 +776,12 @@
             };
 
             bar.onpointercancel = () => {
+
+                bar.onpointermove = null;
+
+            };
+
+            bar.onlostpointercapture = () => {
 
                 bar.onpointermove = null;
 
@@ -728,7 +800,9 @@
         root.innerHTML = `
 
             <span class="tag">
+
                 ECE undergraduate · Chennai
+
             </span>
 
             <h3>Florence Bridget George</h3>
@@ -738,22 +812,31 @@
             <dl class="facts">
 
                 <div>
+
                     <dt>Studying</dt>
+
                     <dd>
                         B.E. ECE, S.A. Engineering College
                     </dd>
+
                 </div>
 
                 <div>
+
                     <dt>Graduating</dt>
+
                     <dd>2028 · CGPA 8.31</dd>
+
                 </div>
 
                 <div>
+
                     <dt>Open to</dt>
+
                     <dd>
                         IoT, ML and data internships
                     </dd>
+
                 </div>
 
             </dl>
@@ -764,7 +847,9 @@
                 target="_blank"
                 rel="noopener"
             >
+
                 GitHub
+
             </a>
 
             ·
@@ -775,7 +860,9 @@
                 target="_blank"
                 rel="noopener"
             >
+
                 LinkedIn
+
             </a>
 
             <br>
@@ -785,7 +872,9 @@
                 href="./resume.pdf"
                 download
             >
+
                 Download Resume
+
             </a>
 
         `;
@@ -797,17 +886,27 @@
         const rect = core.getBoundingClientRect();
 
         spark(
+
             rect.left + rect.width / 2,
+
             rect.top + rect.height / 2,
+
             40
+
         );
 
         openWindow(
+
             "profile",
+
             "PROFILE",
+
             renderProfile,
+
             16,
+
             16
+
         );
 
     };
@@ -832,18 +931,30 @@
 
     const satellites = satelliteData.map(data => {
 
-        const [index, label, color, radius, angle, speed] = data;
+        const [
+            index,
+            label,
+            color,
+            radius,
+            angle,
+            speed
+        ] = data;
 
-        const element = document.createElement("button");
+        const element =
+            document.createElement("button");
 
         element.className = "planet";
+
         element.type = "button";
 
         element.style.setProperty("--c", color);
 
         element.setAttribute(
+
             "aria-label",
+
             `Open ${projects[index].n}`
+
         );
 
         element.innerHTML = `
@@ -930,7 +1041,9 @@
         element.addEventListener("pointerenter", e => {
 
             if (e.pointerType === "mouse") {
+
                 satellite.hovering = true;
+
             }
 
         });
@@ -946,18 +1059,32 @@
             const rect = element.getBoundingClientRect();
 
             spark(
+
                 rect.left + rect.width / 2,
+
                 rect.top + rect.height / 2,
+
                 30,
+
                 color
+
             );
 
             openWindow(
+
                 "project-" + index,
+
                 projects[index].n,
-                root => renderProject(projects[index], root),
+
+                root => renderProject(
+                    projects[index],
+                    root
+                ),
+
                 satellite.x - 130,
+
                 satellite.y + 70
+
             );
 
         };
@@ -985,30 +1112,37 @@
     });
 
     /* =====================================
-       ORIGINAL AUTOMATIC ORBIT
+       AUTOMATIC SATELLITE ORBIT
 
-       No gyroscope data is used here.
-       Phone tilt cannot move the planets.
+       Independent of phone motion
     ===================================== */
 
     let previousTime = 0;
+
     let lastParticle = 0;
 
     function orbit(t) {
 
         const w = space.clientWidth;
+
         const h = space.clientHeight;
 
-        const mobile = window.innerWidth <= 768;
+        const mobile = innerWidth <= 768;
 
         const rx = Math.max(
+
             0,
+
             w / 2 - (mobile ? 45 : 70)
+
         );
 
         const ry = Math.max(
+
             0,
+
             h / 2 - (mobile ? 70 : 85)
+
         );
 
         const dt = previousTime
@@ -1021,8 +1155,11 @@
 
             const factor = Number(ring.dataset.radius);
 
-            ring.style.width = rx * 2 * factor + "px";
-            ring.style.height = ry * 2 * factor + "px";
+            ring.style.width =
+                rx * 2 * factor + "px";
+
+            ring.style.height =
+                ry * 2 * factor + "px";
 
         });
 
@@ -1034,44 +1171,64 @@
 
             }
 
-            const elementWidth = s.element.offsetWidth;
-            const elementHeight = s.element.offsetHeight;
+            const elementWidth =
+                s.element.offsetWidth;
+
+            const elementHeight =
+                s.element.offsetHeight;
 
             s.x =
+
                 w / 2 +
+
                 Math.cos(s.angle) * rx * s.radius -
+
                 elementWidth / 2;
 
             s.y =
+
                 h / 2 +
+
                 Math.sin(s.angle) * ry * s.radius -
+
                 elementHeight / 2;
 
             s.element.style.transform =
+
                 `translate(${s.x}px, ${s.y}px)`;
 
         });
 
-        /* Decorative satellite transmission particles */
+        /* Decorative transmission particles */
 
         if (
+
             t - lastParticle > 1300 &&
+
             !RM &&
+
             !document.hidden
+
         ) {
 
             lastParticle = t;
 
             const s = satellites[
-                Math.floor(Math.random() * satellites.length)
+
+                Math.floor(
+                    Math.random() * satellites.length
+                )
+
             ];
 
             const rect = space.getBoundingClientRect();
 
             const x = rect.left + s.x + 36;
+
             const y = rect.top + s.y + 22;
 
             const cx = rect.left + w / 2;
+
             const cy = rect.top + h / 2;
 
             for (let i = 0; i < 4; i++) {
@@ -1104,11 +1261,45 @@
 
     requestAnimationFrame(orbit);
 
-    /* =====================================
-       ESCAPE TO CLOSE PROJECT WINDOWS
-    ===================================== */
+    /* Keep windows within resized phone screen */
 
-    window.addEventListener("keydown", e => {
+    addEventListener("resize", () => {
+
+        Object.values(windows).forEach(win => {
+
+            win.style.left = clamp(
+
+                parseFloat(win.style.left) || 0,
+
+                0,
+
+                Math.max(
+                    0,
+                    space.clientWidth - win.offsetWidth
+                )
+
+            ) + "px";
+
+            win.style.top = clamp(
+
+                parseFloat(win.style.top) || 0,
+
+                0,
+
+                Math.max(
+                    0,
+                    space.clientHeight - win.offsetHeight
+                )
+
+            ) + "px";
+
+        });
+
+    });
+
+    /* ESC closes the top project window */
+
+    addEventListener("keydown", e => {
 
         if (e.key !== "Escape") return;
 
@@ -1130,276 +1321,241 @@
     });
 
     /* =====================================
-       PHONE GYROSCOPE
+       AUTOMATIC PHONE SKY MOTION
 
-       BACKGROUND STARFIELD ONLY
+       No enable button
+       No disable button
+       No status messages
+       No planetary movement from tilt
     ===================================== */
 
     let baseBeta = null;
+
     let baseGamma = null;
 
-    let sensorTimer = null;
+    let sensorListening = false;
 
-    const angleDifference = (a, b) => {
+    const angleDifference = (a, b) =>
 
-        return ((a - b + 540) % 360) - 180;
+        ((a - b + 540) % 360) - 180;
 
-    };
-
-    let controls = $("#motionControls");
-
-    if (!controls) {
-
-        controls = document.createElement("div");
-
-        controls.id = "motionControls";
-        controls.className = "motion-controls";
-
-        controls.innerHTML = `
-
-            <button
-                class="motion-btn"
-                id="enableMotion"
-                type="button"
-            >
-                ✦ Enable Sky Motion
-            </button>
-
-            <button
-                class="motion-btn"
-                id="disableMotion"
-                type="button"
-                hidden
-            >
-                Disable Motion
-            </button>
-
-            <span
-                class="motion-status"
-                id="motionStatus"
-                aria-live="polite"
-            >
-                Tilt your phone to move the background sky.
-            </span>
-
-        `;
-
-        $(".lead").after(controls);
-
-    }
-
-    const enableButton = $("#enableMotion");
-    const disableButton = $("#disableMotion");
-    const motionStatus = $("#motionStatus");
-
-    controls.style.display = "none";
-
-    if (
-        navigator.maxTouchPoints > 0 &&
-        "DeviceOrientationEvent" in window &&
-        !RM
-    ) {
-
-        controls.classList.add("visible");
-
-        controls.style.display = "flex";
-
-    }
-
-    function recenter() {
+    function recenterSky() {
 
         baseBeta = null;
+
         baseGamma = null;
 
         targetX = 0;
+
         targetY = 0;
 
     }
 
     function readOrientation(e) {
 
-        if (!motionActive) return;
-
         if (
+
             !Number.isFinite(e.beta) ||
+
             !Number.isFinite(e.gamma)
+
         ) {
 
             return;
 
         }
 
-        clearTimeout(sensorTimer);
+        motionActive = true;
+
+        /* Initial holding position is neutral */
 
         if (baseBeta === null) {
 
             baseBeta = e.beta;
+
             baseGamma = e.gamma;
 
         }
 
         const x =
+
             angleDifference(e.gamma, baseGamma) / 30;
 
         const y =
+
             angleDifference(e.beta, baseBeta) / 30;
 
+        /* Screen rotation correction */
+
         const screenAngle =
+
             window.screen.orientation?.angle ??
+
             window.orientation ??
+
             0;
 
         const radians = screenAngle * Math.PI / 180;
 
+        /* Only starfield variables are changed */
+
         targetX = clamp(
+
             x * Math.cos(radians) +
+
             y * Math.sin(radians),
+
             -1,
+
             1
+
         );
 
         targetY = clamp(
+
             -x * Math.sin(radians) +
+
             y * Math.cos(radians),
+
             -1,
+
             1
-        );
 
-        motionStatus.textContent =
-            "Sky motion active";
+        );
 
     }
 
-    function stopMotion() {
+    function startSkyMotion() {
 
-        motionActive = false;
+        if (sensorListening) return;
 
-        clearTimeout(sensorTimer);
+        sensorListening = true;
 
-        window.removeEventListener(
+        recenterSky();
+
+        window.addEventListener(
+
             "deviceorientation",
-            readOrientation
+
+            readOrientation,
+
+            { passive: true }
+
         );
-
-        recenter();
-
-        enableButton.textContent =
-            "✦ Enable Sky Motion";
-
-        disableButton.hidden = true;
-
-        motionStatus.textContent =
-            "Sky motion disabled";
 
     }
 
-    enableButton.onclick = async () => {
+    /* Supported mobile devices */
 
-        if (motionActive) {
+    if (
 
-            recenter();
+        navigator.maxTouchPoints > 0 &&
 
-            motionStatus.textContent = "Sky recentered";
+        "DeviceOrientationEvent" in window &&
 
-            return;
+        window.isSecureContext &&
 
-        }
+        !RM
 
-        if (!window.isSecureContext) {
+    ) {
 
-            motionStatus.textContent =
-                "HTTPS hosting required";
+        /* iPhone and iPad */
 
-            return;
+        if (
 
-        }
+            typeof DeviceOrientationEvent.requestPermission
+            === "function"
 
-        if (!("DeviceOrientationEvent" in window)) {
+        ) {
 
-            motionStatus.textContent =
-                "Motion sensor unavailable";
+            const requestMotion = async () => {
 
-            return;
+                try {
 
-        }
+                    const permission =
 
-        enableButton.disabled = true;
+                        await DeviceOrientationEvent
+                            .requestPermission();
 
-        try {
+                    if (permission === "granted") {
 
-            if (
-                typeof DeviceOrientationEvent.requestPermission
-                === "function"
-            ) {
+                        startSkyMotion();
 
-                const permission =
-                    await DeviceOrientationEvent.requestPermission();
+                    }
 
-                if (permission !== "granted") {
+                } catch (error) {
 
-                    motionStatus.textContent =
-                        "Motion permission denied";
-
-                    return;
+                    console.warn(
+                        "Motion sensor access unavailable."
+                    );
 
                 }
 
-            }
+            };
 
-            motionActive = true;
+            /*
+                Ask for native motion permission
+                during the first ordinary tap.
 
-            recenter();
+                No custom controls are displayed.
+            */
 
-            window.addEventListener(
-                "deviceorientation",
-                readOrientation,
-                { passive: true }
+            document.addEventListener(
+
+                "click",
+
+                requestMotion,
+
+                { once: true, capture: true }
+
             );
 
-            enableButton.textContent =
-                "✦ Recenter Sky";
+        } else {
 
-            disableButton.hidden = false;
+            /* Android and other supported browsers */
 
-            motionStatus.textContent =
-                "Waiting for motion sensor";
-
-            sensorTimer = setTimeout(() => {
-
-                stopMotion();
-
-                motionStatus.textContent =
-                    "No sensor data. Check browser permissions.";
-
-            }, 5000);
-
-        } catch (error) {
-
-            stopMotion();
-
-            motionStatus.textContent =
-                "Unable to enable sky motion";
-
-            console.error(error);
-
-        } finally {
-
-            enableButton.disabled = false;
+            startSkyMotion();
 
         }
 
-    };
+    }
 
-    disableButton.onclick = stopMotion;
+    /* Recalibrate when phone orientation changes */
 
     window.addEventListener(
+
         "orientationchange",
-        recenter
+
+        recenterSky
+
     );
 
-    window.addEventListener(
-        "pagehide",
-        stopMotion
+    if (window.screen.orientation) {
+
+        window.screen.orientation.addEventListener(
+
+            "change",
+
+            recenterSky
+
+        );
+
+    }
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (!document.hidden && sensorListening) {
+
+                recenterSky();
+
+            }
+
+        }
+
     );
 
 })();
