@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Florence Bridget George — ECE, IoT & Intelligent Systems</title>
+<title>Florence Bridget George — ECE, IoT &amp; Intelligent Systems</title>
 
 <meta name="description" content="Portfolio of Florence Bridget George, an ECE undergraduate building IoT, embedded, ML and cloud projects with ESP32, MQTT, BLE and Azure.">
 
@@ -38,97 +38,170 @@
 
 <style>
 
-/* =====================================
-   RESPONSIVE LAYOUT
-===================================== */
+/* ===================================
+   GENERAL RESPONSIVE SETTINGS
+=================================== */
 
 html {
     width: 100%;
     overflow-x: clip;
-    scroll-behavior: smooth;
 }
 
 body {
     width: 100%;
     overflow-x: clip;
+    isolation: isolate;
 }
 
-img, video {
+main,
+section,
+.cols,
+.proj,
+.panel,
+.explore,
+.role {
+    min-width: 0;
+}
+
+img,
+video {
     max-width: 100%;
     height: auto;
 }
 
-button, a {
+button,
+a {
     -webkit-tap-highlight-color: transparent;
 }
 
-main, section, .cols, .proj, .explore {
-    min-width: 0;
+[hidden] {
+    display: none !important;
 }
 
-/* =====================================
-   PHONE TILT CONTROLS
-===================================== */
+/* ===================================
+   BACKGROUND STARFIELD
+=================================== */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#fx {
+    pointer-events: none;
+}
+
+/* ===================================
+   PHONE MOTION CONTROLS
+=================================== */
 
 .motion-controls {
     display: none;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 24px;
+    margin-top: 22px;
 }
 
-.tilt-btn {
+.motion-controls.visible {
+    display: flex;
+}
+
+.motion-btn {
     padding: 12px 20px;
     min-height: 44px;
     border: 1px solid #38D9FF;
     border-radius: 30px;
-    background: rgba(56, 217, 255, 0.08);
+    background: rgba(56,217,255,.08);
     color: #38D9FF;
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
     cursor: pointer;
-    transition: background 0.25s;
+    transition: background .2s;
 }
 
-.tilt-btn:hover {
-    background: rgba(56, 217, 255, 0.2);
+.motion-btn:hover {
+    background: rgba(56,217,255,.18);
 }
 
-.tilt-btn:disabled {
-    opacity: 0.5;
+.motion-btn:disabled {
+    opacity: .5;
     cursor: default;
 }
 
 .motion-status {
     color: #9AA6C8;
-    font-size: 12px;
     font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    flex-basis: 100%;
 }
 
-@media (pointer: coarse) {
-    .motion-controls {
-        display: flex;
-    }
+/* ===================================
+   ORIGINAL PLANETARY SYSTEM
+   NOT AFFECTED BY PHONE TILT
+=================================== */
+
+.space {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-/* =====================================
-   TABLETS
-===================================== */
+.ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.core {
+    z-index: 3;
+}
+
+.planet {
+    z-index: 4;
+    width: 72px;
+    height: 44px;
+}
+
+.planet:hover,
+.planet:focus-visible {
+    z-index: 5;
+}
+
+.win {
+    max-width: calc(100% - 16px);
+}
+
+.win .body {
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+/* ===================================
+   TABLET RESPONSIVENESS
+=================================== */
 
 @media screen and (max-width: 860px) {
 
     .cols,
     .proj,
     .role,
-    .explore {
-        grid-template-columns: minmax(0, 1fr);
+    .explore,
+    .certs {
+        grid-template-columns: minmax(0,1fr);
     }
 
     .tabs {
-        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         overflow-x: auto;
-        scrollbar-width: thin;
     }
 
     .panel {
@@ -137,13 +210,15 @@ main, section, .cols, .proj, .explore {
     }
 
     .nav nav {
+        min-width: 0;
         max-width: 100%;
     }
+
 }
 
-/* =====================================
-   MOBILE PHONES
-===================================== */
+/* ===================================
+   MOBILE RESPONSIVENESS
+=================================== */
 
 @media screen and (max-width: 768px) {
 
@@ -160,25 +235,24 @@ main, section, .cols, .proj, .explore {
     .nav {
         padding: 12px 16px;
         gap: 10px;
-        flex-wrap: wrap;
     }
 
     .logo {
         font-size: 17px;
+        flex-shrink: 0;
     }
 
     .nav nav {
-        max-width: 100%;
         overflow-x: auto;
     }
 
     .nav nav a {
-        font-size: 12px;
-        padding: 9px 14px;
+        font-size: 13px;
+        white-space: nowrap;
     }
 
     .hero {
-        padding-top: 40px;
+        padding-top: 36px;
         padding-bottom: 20px;
     }
 
@@ -187,29 +261,31 @@ main, section, .cols, .proj, .explore {
     }
 
     h1 {
-        font-size: clamp(36px, 10vw, 68px);
-        line-height: 1.04;
+        font-size: clamp(36px,10vw,68px);
+        line-height: 1.05;
         overflow-wrap: break-word;
     }
 
     .lead {
         font-size: 19px;
-        line-height: 1.45;
         max-width: 100%;
+        line-height: 1.45;
     }
+
+    /* Fit orbital system to phone screen */
 
     .space {
         width: 100%;
-        height: clamp(370px, 65svh, 520px);
+        height: clamp(400px,65svh,520px);
         margin-top: 24px;
-        border-radius: 16px;
+        border-radius: 18px;
     }
 
     .core {
         width: 76px;
         height: 76px;
         margin: -38px;
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .core span {
@@ -217,18 +293,23 @@ main, section, .cols, .proj, .explore {
         font-size: 10px;
     }
 
+    .planet {
+        width: 72px;
+        height: 44px;
+    }
+
     .planet svg {
-        width: 52px;
-        height: 36px;
-        margin: auto;
+        width: 50px;
+        height: 34px;
+        margin: 0 auto;
     }
 
     .planet span {
-        font-size: 10px;
-        width: 86px;
+        top: 37px;
+        width: 78px;
         white-space: normal;
         overflow-wrap: anywhere;
-        top: 38px;
+        font-size: 10px;
         text-align: center;
     }
 
@@ -236,8 +317,10 @@ main, section, .cols, .proj, .explore {
         font-size: 9px;
     }
 
+    /* Project popups */
+
     .win {
-        width: 320px;
+        width: 310px;
         max-width: calc(100% - 16px);
         max-height: 85%;
     }
@@ -245,8 +328,6 @@ main, section, .cols, .proj, .explore {
     .win .body {
         padding: 12px;
         font-size: 13px;
-        overflow-y: auto;
-        overscroll-behavior: contain;
     }
 
     .win .body h3 {
@@ -258,7 +339,8 @@ main, section, .cols, .proj, .explore {
     }
 
     .bar button {
-        min-height: 38px;
+        min-height: 40px;
+        min-width: 60px;
         font-size: 11px;
     }
 
@@ -267,12 +349,14 @@ main, section, .cols, .proj, .explore {
         line-height: 1.6;
     }
 
+    /* Content sections */
+
     .sec {
         padding-top: 52px;
     }
 
     .sec h2 {
-        font-size: clamp(28px, 7vw, 40px);
+        font-size: clamp(28px,7vw,40px);
         margin-bottom: 20px;
     }
 
@@ -281,7 +365,7 @@ main, section, .cols, .proj, .explore {
     .role,
     .explore,
     .certs {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0,1fr);
         gap: 16px;
     }
 
@@ -298,9 +382,11 @@ main, section, .cols, .proj, .explore {
     }
 
     .facts dd {
-        overflow-wrap: anywhere;
         font-size: 14px;
+        overflow-wrap: anywhere;
     }
+
+    /* Skills */
 
     .layer {
         grid-template-columns: 1fr;
@@ -315,6 +401,8 @@ main, section, .cols, .proj, .explore {
     .layer:hover {
         padding-left: 20px;
     }
+
+    /* Project tabs */
 
     .tabs {
         display: flex;
@@ -337,8 +425,8 @@ main, section, .cols, .proj, .explore {
     }
 
     .panel {
-        padding: 18px;
         min-height: auto;
+        padding: 18px;
         overflow-wrap: anywhere;
     }
 
@@ -354,6 +442,8 @@ main, section, .cols, .proj, .explore {
         font-size: 11px;
     }
 
+    /* Experience */
+
     .role {
         padding: 20px;
     }
@@ -363,9 +453,11 @@ main, section, .cols, .proj, .explore {
     }
 
     .certs li {
-        padding: 14px;
         font-size: 14px;
+        padding: 14px;
     }
+
+    /* Exploring */
 
     .explore {
         padding: 20px;
@@ -380,9 +472,11 @@ main, section, .cols, .proj, .explore {
     }
 
     .sensors span {
-        padding: 7px 12px;
         font-size: 12px;
+        padding: 7px 12px;
     }
+
+    /* Contact */
 
     .lead2 {
         font-size: 18px;
@@ -405,16 +499,16 @@ main, section, .cols, .proj, .explore {
 
     footer {
         flex-direction: column;
-        gap: 8px;
         text-align: center;
+        gap: 8px;
         font-size: 12px;
     }
 
 }
 
-/* =====================================
+/* ===================================
    SMALL PHONES
-===================================== */
+=================================== */
 
 @media screen and (max-width: 380px) {
 
@@ -440,19 +534,24 @@ main, section, .cols, .proj, .explore {
         top: 76px;
     }
 
-    .sec h2 {
-        font-size: 28px;
+    .planet svg {
+        width: 46px;
     }
 
     .planet span {
         font-size: 9px;
-        width: 74px;
+        width: 72px;
     }
+
+    .sec h2 {
+        font-size: 28px;
+    }
+
 }
 
-/* =====================================
+/* ===================================
    LANDSCAPE PHONES
-===================================== */
+=================================== */
 
 @media screen and (max-height: 500px)
 and (orientation: landscape) {
@@ -464,13 +563,18 @@ and (orientation: landscape) {
     .hero {
         padding-top: 24px;
     }
+
 }
 
-/* =====================================
+/* ===================================
    ACCESSIBILITY
-===================================== */
+=================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .motion-controls {
+        display: none !important;
+    }
 
     * {
         scroll-behavior: auto !important;
@@ -478,9 +582,6 @@ and (orientation: landscape) {
         transition: none !important;
     }
 
-    .motion-controls {
-        display: none;
-    }
 }
 
 </style>
@@ -493,9 +594,12 @@ and (orientation: landscape) {
 <canvas id="stars"></canvas>
 <canvas id="fx"></canvas>
 
+<!-- NAVIGATION -->
+
 <header class="nav">
 
-    <a class="logo" href="#top"
+    <a class="logo"
+       href="#top"
        aria-label="Florence Bridget George, home">
 
         <svg viewBox="0 0 32 32"
@@ -527,7 +631,10 @@ and (orientation: landscape) {
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#exploring">Exploring</a>
-        <a class="pill" href="#contact">Contact</a>
+
+        <a class="pill" href="#contact">
+            Contact
+        </a>
 
     </nav>
 
@@ -554,28 +661,38 @@ and (orientation: landscape) {
         <b>intelligence</b>.
     </p>
 
-    <div class="motion-controls">
+    <!-- PHONE BACKGROUND MOTION -->
 
-        <button class="tilt-btn"
-                id="enableTilt"
+    <div class="motion-controls" id="motionControls">
+
+        <button class="motion-btn"
+                id="enableMotion"
                 type="button">
-            ✦ Enable Phone Tilt
+
+            ✦ Enable Sky Motion
+
         </button>
 
-        <button class="tilt-btn"
-                id="disableTilt"
+        <button class="motion-btn"
+                id="disableMotion"
                 type="button"
                 hidden>
-            Disable Tilt
+
+            Disable Motion
+
         </button>
 
         <span class="motion-status"
               id="motionStatus"
               aria-live="polite">
-            Experience motion-controlled space
+
+            Tilt your phone to explore the starfield.
+
         </span>
 
     </div>
+
+    <!-- ORIGINAL PLANETARY SYSTEM -->
 
     <div class="space" id="space">
 
@@ -584,15 +701,25 @@ and (orientation: landscape) {
                 aria-label="Open my profile">
 
             Florence
+
             <span>ground station</span>
 
         </button>
 
+        <!--
+            Original script.js automatically generates
+            the five satellites, orbital rings,
+            and interactive project windows here.
+        -->
+
     </div>
 
     <p class="scope-note">
+
         Click or tap a satellite to open its mission file.
-        Drag any panel by its top bar, or press Esc to close it.
+        Drag any panel by its top bar, or press Esc
+        to close it.
+
     </p>
 
 </section>
@@ -662,7 +789,9 @@ and (orientation: landscape) {
 
             <div>
                 <dt>Open to</dt>
-                <dd>Internships and research in IoT, ML and data</dd>
+                <dd>
+                    Internships and research in IoT, ML and data
+                </dd>
             </div>
 
         </dl>
@@ -733,7 +862,8 @@ and (orientation: landscape) {
             <h3>Show</h3>
 
             <p>
-                HTML · CSS · JavaScript · MQTT.js · Git · GitHub
+                HTML · CSS · JavaScript · MQTT.js ·
+                Git · GitHub
             </p>
 
         </div>
@@ -754,7 +884,8 @@ and (orientation: landscape) {
             <h3>Design &amp; simulate</h3>
 
             <p>
-                SolidWorks · CATIA · MATLAB · OpenDSS · Proteus
+                SolidWorks · CATIA · MATLAB ·
+                OpenDSS · Proteus
             </p>
 
         </div>
@@ -806,17 +937,18 @@ and (orientation: landscape) {
         <ul>
 
             <li>
-                Built and modified engineering component models
-                in SolidWorks and CATIA.
+                Built and modified engineering component
+                models in SolidWorks and CATIA.
             </li>
 
             <li>
-                Designed a portable dialysis chair in SolidWorks.
+                Designed a portable dialysis chair
+                in SolidWorks.
             </li>
 
             <li>
-                Practised part modelling, assembly design and
-                turning engineering requirements into CAD.
+                Practised part modelling, assembly design
+                and turning engineering requirements into CAD.
             </li>
 
         </ul>
@@ -843,8 +975,8 @@ and (orientation: landscape) {
 
         <li>
             <b>Silver</b>
-            NPTEL · Programming, Data Structures and
-            Algorithms Using Python
+            NPTEL · Programming, Data Structures
+            and Algorithms Using Python
         </li>
 
         <li>
@@ -871,7 +1003,7 @@ and (orientation: landscape) {
 
 </section>
 
-<!-- CURRENTLY EXPLORING -->
+<!-- EXPLORING -->
 
 <section id="exploring" class="sec">
 
@@ -884,21 +1016,21 @@ and (orientation: landscape) {
             <h3>Digital Nose</h3>
 
             <p>
-                An electronic sensing project that uses machine
-                learning to recognise and classify scent patterns.
-                It is in planning and early development.
+                An electronic sensing project that uses
+                machine learning to recognise and classify
+                scent patterns. It is in planning and early
+                development.
             </p>
 
             <p class="sub">
                 Planned: air quality monitoring, food aroma
-                classification, scent matching, a digital scent
-                library, a data collection mode and an app.
+                classification, scent matching, a digital
+                scent library, a data collection mode and an app.
             </p>
 
         </div>
 
-        <div class="sensors"
-             aria-label="Planned sensors">
+        <div class="sensors" aria-label="Planned sensors">
 
             <span>ESP32</span>
             <span>BME688</span>
@@ -972,11 +1104,68 @@ and (orientation: landscape) {
 
 </footer>
 
-<!-- ORIGINAL WEBSITE ANIMATIONS -->
+<!-- KEEP ORIGINAL PLANETARY ANIMATIONS -->
 
 <script src="script.js"></script>
 
-<!-- PHONE GYROSCOPE AND PARALLAX -->
+<!-- MOBILE ORBIT BOUNDARY ADJUSTMENTS -->
+
+<script>
+
+(() => {
+
+    const space = document.getElementById("space");
+
+    /*
+        Preserve the original orbit animation.
+        Adjust only the usable orbital area on
+        smaller screens to avoid clipped satellites.
+    */
+
+    function fitSatellitePositions() {
+
+        if (window.innerWidth <= 768) {
+
+            const width = space.clientWidth;
+            const height = space.clientHeight;
+
+            space.querySelectorAll(".planet").forEach(planet => {
+
+                const matrix = new DOMMatrixReadOnly(
+                    getComputedStyle(planet).transform
+                );
+
+                const originalX = matrix.m41;
+                const originalY = matrix.m42;
+
+                const x = Math.max(
+                    8,
+                    Math.min(originalX, width - 80)
+                );
+
+                const y = Math.max(
+                    8,
+                    Math.min(originalY, height - 85)
+                );
+
+                planet.style.transform =
+                    `translate(${x}px, ${y}px)`;
+
+            });
+
+        }
+
+        requestAnimationFrame(fitSatellitePositions);
+
+    }
+
+    requestAnimationFrame(fitSatellitePositions);
+
+})();
+
+</script>
+
+<!-- BACKGROUND SKY MOTION ONLY -->
 
 <script>
 
@@ -984,24 +1173,22 @@ and (orientation: landscape) {
 
     "use strict";
 
-    const tiltBtn =
-        document.getElementById("enableTilt");
+    const controls =
+        document.getElementById("motionControls");
 
-    const disableBtn =
-        document.getElementById("disableTilt");
+    const enableButton =
+        document.getElementById("enableMotion");
+
+    const disableButton =
+        document.getElementById("disableMotion");
 
     const status =
         document.getElementById("motionStatus");
 
-    const motionControls =
-        document.querySelector(".motion-controls");
-
     const reducedMotion =
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
+        matchMedia("(prefers-reduced-motion: reduce)");
 
-    let enabled = false;
+    let active = false;
 
     let baseBeta = null;
     let baseGamma = null;
@@ -1009,14 +1196,14 @@ and (orientation: landscape) {
     let targetX = 0;
     let targetY = 0;
 
-    let smoothX = 0;
-    let smoothY = 0;
+    let currentX = 0;
+    let currentY = 0;
 
-    let animationId = null;
+    let animationFrame = null;
     let sensorTimeout = null;
     let receivedData = false;
 
-    const sensitivity = 25;
+    const sensitivity = 22;
     const smoothing = 0.08;
 
     const clamp = (value, min, max) =>
@@ -1025,21 +1212,64 @@ and (orientation: landscape) {
     const angleDifference = (a, b) =>
         ((a - b + 540) % 360) - 180;
 
-    /* Show controls on touch devices */
+    /* Show motion controls on supported phones */
 
-    if (
-        navigator.maxTouchPoints > 0 &&
-        "DeviceOrientationEvent" in window &&
-        !reducedMotion.matches
-    ) {
-        motionControls.style.display = "flex";
+    function updateControls() {
+
+        const isTouchDevice =
+            navigator.maxTouchPoints > 0;
+
+        const supportsOrientation =
+            "DeviceOrientationEvent" in window;
+
+        controls.classList.toggle(
+            "visible",
+            isTouchDevice &&
+            supportsOrientation &&
+            !reducedMotion.matches
+        );
+
     }
 
-    /* Read the phone's orientation */
+    updateControls();
+
+    /*
+        Only the original starfield's pointer position
+        is updated.
+
+        No transforms are applied to:
+        - .space
+        - .core
+        - .planet
+        - .ring
+        - .win
+    */
+
+    function updateSky(x, y) {
+
+        window.dispatchEvent(
+
+            new MouseEvent("pointermove", {
+
+                clientX:
+                    innerWidth / 2 +
+                    x * innerWidth / 2,
+
+                clientY:
+                    innerHeight / 2 +
+                    y * innerHeight / 2
+
+            })
+
+        );
+
+    }
+
+    /* Read phone orientation */
 
     function handleOrientation(event) {
 
-        if (!enabled) return;
+        if (!active) return;
 
         if (
             !Number.isFinite(event.beta) ||
@@ -1055,10 +1285,11 @@ and (orientation: landscape) {
             clearTimeout(sensorTimeout);
 
             status.textContent =
-                "Motion active · Tilt your phone";
+                "Sky motion active · Tilt your phone";
+
         }
 
-        /* Calibrate current position */
+        /* Initial position becomes neutral */
 
         if (baseBeta === null) {
 
@@ -1075,14 +1306,15 @@ and (orientation: landscape) {
             angleDifference(event.beta, baseBeta)
             / sensitivity;
 
-        /* Handle landscape orientation */
+        /* Correct movement for landscape phones */
 
-        const angle =
+        const screenAngle =
             window.screen.orientation?.angle ??
             window.orientation ??
             0;
 
-        const radians = angle * Math.PI / 180;
+        const radians =
+            screenAngle * Math.PI / 180;
 
         const rotatedX =
             x * Math.cos(radians) +
@@ -1097,54 +1329,32 @@ and (orientation: landscape) {
 
     }
 
-    /* Connect to the existing starfield */
+    /* Smooth starfield movement */
 
-    function sendPointer(x, y) {
+    function animateSky() {
 
-        window.dispatchEvent(
+        if (!active) return;
 
-            new MouseEvent("pointermove", {
+        currentX +=
+            (targetX - currentX) * smoothing;
 
-                clientX:
-                    window.innerWidth / 2 +
-                    x * window.innerWidth / 2,
-
-                clientY:
-                    window.innerHeight / 2 +
-                    y * window.innerHeight / 2
-
-            })
-
-        );
-
-    }
-
-    /* Smooth movement */
-
-    function animateTilt() {
-
-        if (!enabled) return;
-
-        smoothX +=
-            (targetX - smoothX) * smoothing;
-
-        smoothY +=
-            (targetY - smoothY) * smoothing;
+        currentY +=
+            (targetY - currentY) * smoothing;
 
         if (!document.hidden) {
 
-            sendPointer(smoothX, smoothY);
+            updateSky(currentX, currentY);
 
         }
 
-        animationId =
-            requestAnimationFrame(animateTilt);
+        animationFrame =
+            requestAnimationFrame(animateSky);
 
     }
 
-    /* Reset phone calibration */
+    /* Recenter background motion */
 
-    function recenter() {
+    function recenterSky() {
 
         baseBeta = null;
         baseGamma = null;
@@ -1152,20 +1362,22 @@ and (orientation: landscape) {
         targetX = 0;
         targetY = 0;
 
-        smoothX = 0;
-        smoothY = 0;
+        currentX = 0;
+        currentY = 0;
+
+        updateSky(0, 0);
 
         status.textContent = receivedData
-            ? "Recentered · Tilt your phone"
+            ? "Sky recentered · Tilt your phone"
             : "Waiting for motion sensor";
 
     }
 
-    /* Disable motion detection */
+    /* Disable background motion */
 
-    function stopTilt() {
+    function stopMotion() {
 
-        enabled = false;
+        active = false;
 
         clearTimeout(sensorTimeout);
 
@@ -1174,44 +1386,44 @@ and (orientation: landscape) {
             handleOrientation
         );
 
-        if (animationId !== null) {
+        if (animationFrame !== null) {
 
-            cancelAnimationFrame(animationId);
+            cancelAnimationFrame(animationFrame);
 
         }
 
-        animationId = null;
-
-        targetX = 0;
-        targetY = 0;
-
-        smoothX = 0;
-        smoothY = 0;
+        animationFrame = null;
 
         baseBeta = null;
         baseGamma = null;
 
+        targetX = 0;
+        targetY = 0;
+
+        currentX = 0;
+        currentY = 0;
+
         receivedData = false;
 
-        sendPointer(0, 0);
+        updateSky(0, 0);
 
-        tiltBtn.textContent =
-            "✦ Enable Phone Tilt";
+        enableButton.textContent =
+            "✦ Enable Sky Motion";
 
-        disableBtn.hidden = true;
+        disableButton.hidden = true;
 
         status.textContent =
-            "Motion disabled";
+            "Sky motion disabled";
 
     }
 
-    /* Enable gyroscope */
+    /* Enable motion with browser permission */
 
-    tiltBtn.addEventListener("click", async () => {
+    enableButton.addEventListener("click", async () => {
 
-        if (enabled) {
+        if (active) {
 
-            recenter();
+            recenterSky();
             return;
 
         }
@@ -1237,26 +1449,25 @@ and (orientation: landscape) {
         if (!("DeviceOrientationEvent" in window)) {
 
             status.textContent =
-                "Motion sensing is unavailable";
+                "Motion sensors are unavailable";
 
             return;
 
         }
 
-        tiltBtn.disabled = true;
+        enableButton.disabled = true;
 
         try {
 
             /* iPhone and iPad permission */
 
             if (
-                typeof DeviceOrientationEvent
-                .requestPermission === "function"
+                typeof DeviceOrientationEvent.requestPermission
+                === "function"
             ) {
 
                 const permission =
-                    await DeviceOrientationEvent
-                    .requestPermission();
+                    await DeviceOrientationEvent.requestPermission();
 
                 if (permission !== "granted") {
 
@@ -1269,37 +1480,36 @@ and (orientation: landscape) {
 
             }
 
-            enabled = true;
+            /* Enable motion */
 
+            active = true;
             receivedData = false;
 
-            recenter();
+            recenterSky();
 
             window.addEventListener(
-
                 "deviceorientation",
                 handleOrientation,
                 { passive: true }
-
             );
 
-            tiltBtn.textContent =
-                "✦ Recenter Phone Tilt";
+            enableButton.textContent =
+                "✦ Recenter Sky";
 
-            disableBtn.hidden = false;
+            disableButton.hidden = false;
 
             status.textContent =
                 "Waiting for motion sensor";
 
-            animateTilt();
+            animateSky();
 
-            /* Detect unavailable sensor data */
+            /* Detect missing sensor data */
 
             sensorTimeout = setTimeout(() => {
 
-                if (!receivedData && enabled) {
+                if (active && !receivedData) {
 
-                    stopTilt();
+                    stopMotion();
 
                     status.textContent =
                         "No motion data. Check browser permissions.";
@@ -1310,35 +1520,35 @@ and (orientation: landscape) {
 
         } catch (error) {
 
-            stopTilt();
+            stopMotion();
 
             status.textContent =
-                "Unable to enable motion";
+                "Unable to enable sky motion";
 
             console.error(error);
 
         } finally {
 
-            tiltBtn.disabled = false;
+            enableButton.disabled = false;
 
         }
 
     });
 
-    /* Disable button */
+    /* Disable control */
 
-    disableBtn.addEventListener(
+    disableButton.addEventListener(
         "click",
-        stopTilt
+        stopMotion
     );
 
-    /* Recalibrate when screen rotates */
+    /* Recenter after screen rotation */
 
     window.addEventListener(
         "orientationchange",
         () => {
 
-            if (enabled) recenter();
+            if (active) recenterSky();
 
         }
     );
@@ -1349,41 +1559,33 @@ and (orientation: landscape) {
             "change",
             () => {
 
-                if (enabled) recenter();
+                if (active) recenterSky();
 
             }
         );
 
     }
 
-    /* Respect accessibility preferences */
+    /* Accessibility preference changes */
 
     reducedMotion.addEventListener(
         "change",
         event => {
 
-            if (event.matches) {
+            if (event.matches && active) {
 
-                stopTilt();
-
-                motionControls.style.display = "none";
-
-            } else if (
-                navigator.maxTouchPoints > 0
-            ) {
-
-                motionControls.style.display = "flex";
+                stopMotion();
 
             }
+
+            updateControls();
 
         }
     );
 
-    /* Clean up when leaving the website */
-
     window.addEventListener(
         "pagehide",
-        stopTilt
+        stopMotion
     );
 
 })();
