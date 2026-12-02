@@ -1,127 +1,1394 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Florence Bridget George — ECE, IoT &amp; Intelligent Systems</title>
+
+<title>Florence Bridget George — ECE, IoT & Intelligent Systems</title>
+
 <meta name="description" content="Portfolio of Florence Bridget George, an ECE undergraduate building IoT, embedded, ML and cloud projects with ESP32, MQTT, BLE and Azure.">
+
 <meta property="og:title" content="Florence Bridget George — Portfolio">
 <meta property="og:description" content="Engineering at the intersection of hardware, software and intelligence.">
 <meta name="theme-color" content="#070A1F">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C33'/%3E%3Cpath d='M3 18q5-14 10 0t10 0t6-4' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Florence Bridget George","url":"https://github.com/florexceg","sameAs":["https://github.com/florexceg","https://www.linkedin.com/in/florence-george-223737333/"],"alumniOf":"S.A. Engineering College"}</script>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Florence Bridget George",
+    "url": "https://github.com/florexceg",
+    "sameAs": [
+        "https://github.com/florexceg",
+        "https://www.linkedin.com/in/florence-george-223737333/"
+    ],
+    "alumniOf": "S.A. Engineering College"
+}
+</script>
+
+<style>
+
+/* =====================================
+   RESPONSIVE LAYOUT
+===================================== */
+
+html {
+    width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    overflow-x: clip;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+main, section, .cols, .proj, .explore {
+    min-width: 0;
+}
+
+/* =====================================
+   PHONE TILT CONTROLS
+===================================== */
+
+.motion-controls {
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.tilt-btn {
+    padding: 12px 20px;
+    min-height: 44px;
+    border: 1px solid #38D9FF;
+    border-radius: 30px;
+    background: rgba(56, 217, 255, 0.08);
+    color: #38D9FF;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.tilt-btn:hover {
+    background: rgba(56, 217, 255, 0.2);
+}
+
+.tilt-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.motion-status {
+    color: #9AA6C8;
+    font-size: 12px;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+@media (pointer: coarse) {
+    .motion-controls {
+        display: flex;
+    }
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media screen and (max-width: 860px) {
+
+    .cols,
+    .proj,
+    .role,
+    .explore {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tabs {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .panel {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .nav nav {
+        max-width: 100%;
+    }
+}
+
+/* =====================================
+   MOBILE PHONES
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 15px;
+        background-attachment: scroll;
+    }
+
+    main {
+        width: 100%;
+        padding: 0 16px;
+    }
+
+    .nav {
+        padding: 12px 16px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav nav {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .nav nav a {
+        font-size: 12px;
+        padding: 9px 14px;
+    }
+
+    .hero {
+        padding-top: 40px;
+        padding-bottom: 20px;
+    }
+
+    .kicker {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: clamp(36px, 10vw, 68px);
+        line-height: 1.04;
+        overflow-wrap: break-word;
+    }
+
+    .lead {
+        font-size: 19px;
+        line-height: 1.45;
+        max-width: 100%;
+    }
+
+    .space {
+        width: 100%;
+        height: clamp(370px, 65svh, 520px);
+        margin-top: 24px;
+        border-radius: 16px;
+    }
+
+    .core {
+        width: 76px;
+        height: 76px;
+        margin: -38px;
+        font-size: 11px;
+    }
+
+    .core span {
+        top: 84px;
+        font-size: 10px;
+    }
+
+    .planet svg {
+        width: 52px;
+        height: 36px;
+        margin: auto;
+    }
+
+    .planet span {
+        font-size: 10px;
+        width: 86px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        top: 38px;
+        text-align: center;
+    }
+
+    .planet em {
+        font-size: 9px;
+    }
+
+    .win {
+        width: 320px;
+        max-width: calc(100% - 16px);
+        max-height: 85%;
+    }
+
+    .win .body {
+        padding: 12px;
+        font-size: 13px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .win .body h3 {
+        font-size: 22px;
+    }
+
+    .bar {
+        font-size: 10px;
+    }
+
+    .bar button {
+        min-height: 38px;
+        font-size: 11px;
+    }
+
+    .scope-note {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .sec {
+        padding-top: 52px;
+    }
+
+    .sec h2 {
+        font-size: clamp(28px, 7vw, 40px);
+        margin-bottom: 20px;
+    }
+
+    .cols,
+    .proj,
+    .role,
+    .explore,
+    .certs {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .prose,
+    .facts,
+    .panel,
+    .tabs {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .facts {
+        padding: 8px 14px;
+    }
+
+    .facts dd {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+    }
+
+    .layer {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .layer h3 {
+        font-size: 21px;
+    }
+
+    .layer:hover {
+        padding-left: 20px;
+    }
+
+    .tabs {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 8px;
+        scroll-snap-type: x proximity;
+    }
+
+    .tab {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        font-size: 15px;
+        padding: 12px 14px;
+    }
+
+    .tab small {
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 18px;
+        min-height: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .panel ul {
+        columns: 1;
+    }
+
+    .chips {
+        gap: 6px;
+    }
+
+    .chips span {
+        font-size: 11px;
+    }
+
+    .role {
+        padding: 20px;
+    }
+
+    .role h3 {
+        font-size: 24px;
+    }
+
+    .certs li {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .explore {
+        padding: 20px;
+    }
+
+    .explore h3 {
+        font-size: 32px;
+    }
+
+    .sensors {
+        gap: 8px;
+    }
+
+    .sensors span {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .lead2 {
+        font-size: 18px;
+    }
+
+    .cta {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cta .btn {
+        width: 100%;
+        text-align: center;
+        min-height: 48px;
+    }
+
+    .contact {
+        padding-bottom: 50px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        font-size: 12px;
+    }
+
+}
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media screen and (max-width: 380px) {
+
+    main {
+        padding: 0 12px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .space {
+        height: 400px;
+    }
+
+    .core {
+        width: 68px;
+        height: 68px;
+        margin: -34px;
+    }
+
+    .core span {
+        top: 76px;
+    }
+
+    .sec h2 {
+        font-size: 28px;
+    }
+
+    .planet span {
+        font-size: 9px;
+        width: 74px;
+    }
+}
+
+/* =====================================
+   LANDSCAPE PHONES
+===================================== */
+
+@media screen and (max-height: 500px)
+and (orientation: landscape) {
+
+    .space {
+        height: 420px;
+    }
+
+    .hero {
+        padding-top: 24px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .motion-controls {
+        display: none;
+    }
+}
+
+</style>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="stars"></canvas><canvas id="fx"></canvas>
+
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+
 <header class="nav">
-  <a class="logo" href="#top" aria-label="Florence Bridget George, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M3 18q5-14 10 0t10 0t6-4" fill="none" stroke="#070A1F" stroke-width="2.5" stroke-linecap="round"/></svg><span>FBG</span></a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Stack</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#exploring">Exploring</a><a class="pill" href="#contact">Contact</a></nav>
+
+    <a class="logo" href="#top"
+       aria-label="Florence Bridget George, home">
+
+        <svg viewBox="0 0 32 32"
+             width="28"
+             height="28"
+             aria-hidden="true">
+
+            <rect width="32"
+                  height="32"
+                  rx="8"
+                  fill="currentColor"/>
+
+            <path d="M3 18q5-14 10 0t10 0t6-4"
+                  fill="none"
+                  stroke="#070A1F"
+                  stroke-width="2.5"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+        <span>FBG</span>
+
+    </a>
+
+    <nav aria-label="Main">
+
+        <a href="#about">About</a>
+        <a href="#skills">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#exploring">Exploring</a>
+        <a class="pill" href="#contact">Contact</a>
+
+    </nav>
+
 </header>
 
 <main id="main">
+
+<!-- HERO -->
+
 <section class="hero" id="top">
-  <p class="kicker">ECE undergraduate · Chennai</p>
-  <h1>Florence<br>Bridget George</h1>
-  <p class="lead">Engineering at the intersection of <b>hardware</b>, <b>software</b> and <b>intelligence</b>.</p>
-  <div class="space" id="space"><button class="core" id="core" aria-label="Open my profile">Florence<span>ground station</span></button></div>
-  <p class="scope-note">Click a satellite to open its mission file. Drag any panel by its top bar, or press Esc to close it.</p>
+
+    <p class="kicker">
+        ECE undergraduate · Chennai
+    </p>
+
+    <h1>
+        Florence<br>Bridget George
+    </h1>
+
+    <p class="lead">
+        Engineering at the intersection of
+        <b>hardware</b>,
+        <b>software</b> and
+        <b>intelligence</b>.
+    </p>
+
+    <div class="motion-controls">
+
+        <button class="tilt-btn"
+                id="enableTilt"
+                type="button">
+            ✦ Enable Phone Tilt
+        </button>
+
+        <button class="tilt-btn"
+                id="disableTilt"
+                type="button"
+                hidden>
+            Disable Tilt
+        </button>
+
+        <span class="motion-status"
+              id="motionStatus"
+              aria-live="polite">
+            Experience motion-controlled space
+        </span>
+
+    </div>
+
+    <div class="space" id="space">
+
+        <button class="core"
+                id="core"
+                aria-label="Open my profile">
+
+            Florence
+            <span>ground station</span>
+
+        </button>
+
+    </div>
+
+    <p class="scope-note">
+        Click or tap a satellite to open its mission file.
+        Drag any panel by its top bar, or press Esc to close it.
+    </p>
+
 </section>
+
+<!-- ABOUT -->
 
 <section id="about" class="sec">
-  <h2>About</h2>
-  <div class="cols">
-    <div class="prose">
-      <p>An ECE undergraduate by degree, a technology explorer by choice. I'm fascinated by the intersection of physical systems and digital intelligence — how hardware can sense, software can interpret, and machines can learn.
-</p>
-      <p>My interests stretch across AI/ML, IoT, embedded systems, data science, and cloud computing. I don't particularly enjoy putting myself into one technical box.
-</p>
-      <p>I build to understand, experiment to discover, and occasionally break things to figure out how they work.</p>
-      <p>Ultimately, I want to build technology that doesn't just work, but makes you wonder what else is possible.</p>
+
+    <h2>About</h2>
+
+    <div class="cols">
+
+        <div class="prose">
+
+            <p>
+                An ECE undergraduate by degree, a technology
+                explorer by choice. I'm fascinated by the
+                intersection of physical systems and digital
+                intelligence — how hardware can sense,
+                software can interpret, and machines can learn.
+            </p>
+
+            <p>
+                My interests stretch across AI/ML, IoT,
+                embedded systems, data science, and cloud
+                computing. I don't particularly enjoy putting
+                myself into one technical box.
+            </p>
+
+            <p>
+                I build to understand, experiment to discover,
+                and occasionally break things to figure out
+                how they work.
+            </p>
+
+            <p>
+                Ultimately, I want to build technology that
+                doesn't just work, but makes you wonder what
+                else is possible.
+            </p>
+
+        </div>
+
+        <dl class="facts">
+
+            <div>
+                <dt>Studying</dt>
+                <dd>
+                    B.E. Electronics and Communication Engineering
+                </dd>
+            </div>
+
+            <div>
+                <dt>College</dt>
+                <dd>S.A. Engineering College</dd>
+            </div>
+
+            <div>
+                <dt>Graduating</dt>
+                <dd>2028</dd>
+            </div>
+
+            <div>
+                <dt>CGPA</dt>
+                <dd>8.31 / 10</dd>
+            </div>
+
+            <div>
+                <dt>Open to</dt>
+                <dd>Internships and research in IoT, ML and data</dd>
+            </div>
+
+        </dl>
+
     </div>
-    <dl class="facts">
-      <div><dt>Studying</dt><dd>B.E. Electronics and Communication Engineering</dd></div>
-      <div><dt>College</dt><dd>S.A. Engineering College</dd></div>
-      <div><dt>Graduating</dt><dd>2028</dd></div>
-      <div><dt>CGPA</dt><dd>8.31 / 10</dd></div>
-      <div><dt>Open to</dt><dd>Internships and research in IoT, ML and data</dd></div>
-    </dl>
-  </div>
+
 </section>
+
+<!-- SKILLS -->
 
 <section id="skills" class="sec">
-  <h2>The stack, from sensor to screen</h2>
-  <p class="sub">Hover or tap a layer to light up the tools I use there.</p>
-  <div class="stack" id="stack">
-    <div class="layer" tabindex="0"><h3>Sense</h3><p>Sensor interfacing · GPIO · ADC · I2C · MQ-2 · INA219 · NTC · LDR · IR</p></div>
-    <div class="layer" tabindex="0"><h3>Compute</h3><p>ESP32 · Arduino IDE · Embedded C · C++ · Python · Java</p></div>
-    <div class="layer" tabindex="0"><h3>Connect</h3><p>MQTT · EMQX Cloud · Bluetooth Low Energy · Node-RED</p></div>
-    <div class="layer" tabindex="0"><h3>Understand</h3><p>Machine learning fundamentals · Data classification · Sensor data acquisition · Learning analytics</p></div>
-    <div class="layer" tabindex="0"><h3>Show</h3><p>HTML · CSS · JavaScript · MQTT.js · Git · GitHub</p></div>
-    <div class="layer" tabindex="0"><h3>Host</h3><p>Microsoft Azure · Virtual machines · Network Security Groups</p></div>
-    <div class="layer" tabindex="0"><h3>Design &amp; simulate</h3><p>SolidWorks · CATIA · MATLAB · OpenDSS · Proteus</p></div>
-  </div>
+
+    <h2>The stack, from sensor to screen</h2>
+
+    <p class="sub">
+        Hover or tap a layer to light up the tools I use there.
+    </p>
+
+    <div class="stack" id="stack">
+
+        <div class="layer" tabindex="0">
+
+            <h3>Sense</h3>
+
+            <p>
+                Sensor interfacing · GPIO · ADC · I2C ·
+                MQ-2 · INA219 · NTC · LDR · IR
+            </p>
+
+        </div>
+
+        <div class="layer" tabindex="0">
+
+            <h3>Compute</h3>
+
+            <p>
+                ESP32 · Arduino IDE · Embedded C · C++ ·
+                Python · Java
+            </p>
+
+        </div>
+
+        <div class="layer" tabindex="0">
+
+            <h3>Connect</h3>
+
+            <p>
+                MQTT · EMQX Cloud · Bluetooth Low Energy ·
+                Node-RED
+            </p>
+
+        </div>
+
+        <div class="layer" tabindex="0">
+
+            <h3>Understand</h3>
+
+            <p>
+                Machine learning fundamentals ·
+                Data classification · Sensor data acquisition ·
+                Learning analytics
+            </p>
+
+        </div>
+
+        <div class="layer" tabindex="0">
+
+            <h3>Show</h3>
+
+            <p>
+                HTML · CSS · JavaScript · MQTT.js · Git · GitHub
+            </p>
+
+        </div>
+
+        <div class="layer" tabindex="0">
+
+            <h3>Host</h3>
+
+            <p>
+                Microsoft Azure · Virtual machines ·
+                Network Security Groups
+            </p>
+
+        </div>
+
+        <div class="layer" tabindex="0">
+
+            <h3>Design &amp; simulate</h3>
+
+            <p>
+                SolidWorks · CATIA · MATLAB · OpenDSS · Proteus
+            </p>
+
+        </div>
+
+    </div>
+
 </section>
+
+<!-- PROJECTS -->
 
 <section id="projects" class="sec">
-  <h2>Projects</h2>
-  <div class="proj">
-    <div class="tabs" role="tablist" aria-label="Projects" id="tabs"></div>
-    <article class="panel" id="panel" role="tabpanel" aria-live="polite"></article>
-  </div>
+
+    <h2>Projects</h2>
+
+    <div class="proj">
+
+        <div class="tabs"
+             role="tablist"
+             aria-label="Projects"
+             id="tabs">
+        </div>
+
+        <article class="panel"
+                 id="panel"
+                 role="tabpanel"
+                 aria-live="polite">
+        </article>
+
+    </div>
+
 </section>
+
+<!-- EXPERIENCE -->
 
 <section id="experience" class="sec">
-  <h2>Experience</h2>
-  <div class="role">
-    <div><h3>3D Design Intern, TANCAM</h3><p class="when">2026</p></div>
-    <ul>
-      <li>Built and modified engineering component models in SolidWorks and CATIA.</li>
-      <li>Designed a portable dialysis chair in SolidWorks.</li>
-      <li>Practised part modelling, assembly design and turning engineering requirements into CAD.</li>
+
+    <h2>Experience</h2>
+
+    <div class="role">
+
+        <div>
+
+            <h3>3D Design Intern, TANCAM</h3>
+
+            <p class="when">2026</p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                Built and modified engineering component models
+                in SolidWorks and CATIA.
+            </li>
+
+            <li>
+                Designed a portable dialysis chair in SolidWorks.
+            </li>
+
+            <li>
+                Practised part modelling, assembly design and
+                turning engineering requirements into CAD.
+            </li>
+
+        </ul>
+
+        <a class="link"
+           href="https://drive.google.com/drive/folders/1IgRX-_xLeRKJHIvoNO13cHpLZuTixrkm"
+           target="_blank"
+           rel="noopener">
+
+            Certificate
+
+        </a>
+
+    </div>
+
+    <h2 class="h2b">Certifications</h2>
+
+    <ul class="certs">
+
+        <li>
+            <b>Gold</b>
+            NPTEL · Learning Analytics Tools
+        </li>
+
+        <li>
+            <b>Silver</b>
+            NPTEL · Programming, Data Structures and
+            Algorithms Using Python
+        </li>
+
+        <li>
+            <b>Course</b>
+            NPTEL · Introduction to Database Systems
+        </li>
+
+        <li>
+            <b>Badge</b>
+            AWS Training · Machine Learning
+        </li>
+
+        <li>
+            <b>Badge</b>
+            AWS Training · Natural Language Processing
+        </li>
+
+        <li>
+            <b>Badge</b>
+            AWS Training · Cloud Computing
+        </li>
+
     </ul>
-    <a class="link" href="https://drive.google.com/drive/folders/1IgRX-_xLeRKJHIvoNO13cHpLZuTixrkm" target="_blank" rel="noopener">Certificate</a>
-  </div>
-  <h2 class="h2b">Certifications</h2>
-  <ul class="certs">
-    <li><b>Gold</b> NPTEL · Learning Analytics Tools</li>
-    <li><b>Silver</b> NPTEL · Programming, Data Structures and Algorithms Using Python</li>
-    <li><b>Course</b> NPTEL · Introduction to Database Systems</li>
-    <li><b>Badge</b> AWS Training · Machine Learning</li>
-    <li><b>Badge</b> AWS Training · Natural Language Processing</li>
-    <li><b>Badge</b> AWS Training · Cloud Computing</li>
-  </ul>
+
 </section>
+
+<!-- CURRENTLY EXPLORING -->
 
 <section id="exploring" class="sec">
-  <h2>Currently exploring</h2>
-  <div class="explore">
-    <div>
-      <h3>Digital Nose</h3>
-      <p>An electronic sensing project that uses machine learning to recognise and classify scent patterns. It is in planning and early development.</p>
-      <p class="sub">Planned: air quality monitoring, food aroma classification, scent matching, a digital scent library, a data collection mode and an app.</p>
+
+    <h2>Currently exploring</h2>
+
+    <div class="explore">
+
+        <div>
+
+            <h3>Digital Nose</h3>
+
+            <p>
+                An electronic sensing project that uses machine
+                learning to recognise and classify scent patterns.
+                It is in planning and early development.
+            </p>
+
+            <p class="sub">
+                Planned: air quality monitoring, food aroma
+                classification, scent matching, a digital scent
+                library, a data collection mode and an app.
+            </p>
+
+        </div>
+
+        <div class="sensors"
+             aria-label="Planned sensors">
+
+            <span>ESP32</span>
+            <span>BME688</span>
+            <span>SGP41</span>
+            <span>ENS160</span>
+            <span>SHT45</span>
+            <span>Python</span>
+            <span>ML</span>
+
+        </div>
+
     </div>
-    <div class="sensors" aria-label="Planned sensors">
-      <span>ESP32</span><span>BME688</span><span>SGP41</span><span>ENS160</span><span>SHT45</span><span>Python</span><span>ML</span>
-    </div>
-  </div>
+
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact" class="sec contact">
-  <h2>Let's build something</h2>
-  <p class="lead2">I'm looking for internship and research roles that mix electronics, software and data.</p>
-  <div class="cta">
-    <a class="btn" href="resume.pdf" download>Download resume</a>
-    <a class="btn alt" href="https://www.linkedin.com/in/florence-george-223737333/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn alt" href="https://github.com/florexceg" target="_blank" rel="noopener">GitHub</a>
-  </div>
+
+    <h2>Let's build something</h2>
+
+    <p class="lead2">
+        I'm looking for internship and research roles
+        that mix electronics, software and data.
+    </p>
+
+    <div class="cta">
+
+        <a class="btn"
+           href="./resume.pdf"
+           download="Florence_Bridget_George_Resume.pdf">
+
+            Download Resume
+
+        </a>
+
+        <a class="btn alt"
+           href="https://www.linkedin.com/in/florence-george-223737333/"
+           target="_blank"
+           rel="noopener">
+
+            LinkedIn
+
+        </a>
+
+        <a class="btn alt"
+           href="https://github.com/florexceg"
+           target="_blank"
+           rel="noopener">
+
+            GitHub
+
+        </a>
+
+    </div>
+
 </section>
+
 </main>
-<footer><span>© <span id="yr">2026</span> Florence Bridget George</span><span>Chennai, India</span></footer>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <span>
+        © <span id="yr">2026</span>
+        Florence Bridget George
+    </span>
+
+    <span>Chennai, India</span>
+
+</footer>
+
+<!-- ORIGINAL WEBSITE ANIMATIONS -->
+
 <script src="script.js"></script>
+
+<!-- PHONE GYROSCOPE AND PARALLAX -->
+
+<script>
+
+(() => {
+
+    "use strict";
+
+    const tiltBtn =
+        document.getElementById("enableTilt");
+
+    const disableBtn =
+        document.getElementById("disableTilt");
+
+    const status =
+        document.getElementById("motionStatus");
+
+    const motionControls =
+        document.querySelector(".motion-controls");
+
+    const reducedMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+    let enabled = false;
+
+    let baseBeta = null;
+    let baseGamma = null;
+
+    let targetX = 0;
+    let targetY = 0;
+
+    let smoothX = 0;
+    let smoothY = 0;
+
+    let animationId = null;
+    let sensorTimeout = null;
+    let receivedData = false;
+
+    const sensitivity = 25;
+    const smoothing = 0.08;
+
+    const clamp = (value, min, max) =>
+        Math.max(min, Math.min(max, value));
+
+    const angleDifference = (a, b) =>
+        ((a - b + 540) % 360) - 180;
+
+    /* Show controls on touch devices */
+
+    if (
+        navigator.maxTouchPoints > 0 &&
+        "DeviceOrientationEvent" in window &&
+        !reducedMotion.matches
+    ) {
+        motionControls.style.display = "flex";
+    }
+
+    /* Read the phone's orientation */
+
+    function handleOrientation(event) {
+
+        if (!enabled) return;
+
+        if (
+            !Number.isFinite(event.beta) ||
+            !Number.isFinite(event.gamma)
+        ) {
+            return;
+        }
+
+        if (!receivedData) {
+
+            receivedData = true;
+
+            clearTimeout(sensorTimeout);
+
+            status.textContent =
+                "Motion active · Tilt your phone";
+        }
+
+        /* Calibrate current position */
+
+        if (baseBeta === null) {
+
+            baseBeta = event.beta;
+            baseGamma = event.gamma;
+
+        }
+
+        let x =
+            angleDifference(event.gamma, baseGamma)
+            / sensitivity;
+
+        let y =
+            angleDifference(event.beta, baseBeta)
+            / sensitivity;
+
+        /* Handle landscape orientation */
+
+        const angle =
+            window.screen.orientation?.angle ??
+            window.orientation ??
+            0;
+
+        const radians = angle * Math.PI / 180;
+
+        const rotatedX =
+            x * Math.cos(radians) +
+            y * Math.sin(radians);
+
+        const rotatedY =
+            -x * Math.sin(radians) +
+            y * Math.cos(radians);
+
+        targetX = clamp(rotatedX, -1, 1);
+        targetY = clamp(rotatedY, -1, 1);
+
+    }
+
+    /* Connect to the existing starfield */
+
+    function sendPointer(x, y) {
+
+        window.dispatchEvent(
+
+            new MouseEvent("pointermove", {
+
+                clientX:
+                    window.innerWidth / 2 +
+                    x * window.innerWidth / 2,
+
+                clientY:
+                    window.innerHeight / 2 +
+                    y * window.innerHeight / 2
+
+            })
+
+        );
+
+    }
+
+    /* Smooth movement */
+
+    function animateTilt() {
+
+        if (!enabled) return;
+
+        smoothX +=
+            (targetX - smoothX) * smoothing;
+
+        smoothY +=
+            (targetY - smoothY) * smoothing;
+
+        if (!document.hidden) {
+
+            sendPointer(smoothX, smoothY);
+
+        }
+
+        animationId =
+            requestAnimationFrame(animateTilt);
+
+    }
+
+    /* Reset phone calibration */
+
+    function recenter() {
+
+        baseBeta = null;
+        baseGamma = null;
+
+        targetX = 0;
+        targetY = 0;
+
+        smoothX = 0;
+        smoothY = 0;
+
+        status.textContent = receivedData
+            ? "Recentered · Tilt your phone"
+            : "Waiting for motion sensor";
+
+    }
+
+    /* Disable motion detection */
+
+    function stopTilt() {
+
+        enabled = false;
+
+        clearTimeout(sensorTimeout);
+
+        window.removeEventListener(
+            "deviceorientation",
+            handleOrientation
+        );
+
+        if (animationId !== null) {
+
+            cancelAnimationFrame(animationId);
+
+        }
+
+        animationId = null;
+
+        targetX = 0;
+        targetY = 0;
+
+        smoothX = 0;
+        smoothY = 0;
+
+        baseBeta = null;
+        baseGamma = null;
+
+        receivedData = false;
+
+        sendPointer(0, 0);
+
+        tiltBtn.textContent =
+            "✦ Enable Phone Tilt";
+
+        disableBtn.hidden = true;
+
+        status.textContent =
+            "Motion disabled";
+
+    }
+
+    /* Enable gyroscope */
+
+    tiltBtn.addEventListener("click", async () => {
+
+        if (enabled) {
+
+            recenter();
+            return;
+
+        }
+
+        if (reducedMotion.matches) {
+
+            status.textContent =
+                "Reduced motion is enabled";
+
+            return;
+
+        }
+
+        if (!window.isSecureContext) {
+
+            status.textContent =
+                "HTTPS hosting is required";
+
+            return;
+
+        }
+
+        if (!("DeviceOrientationEvent" in window)) {
+
+            status.textContent =
+                "Motion sensing is unavailable";
+
+            return;
+
+        }
+
+        tiltBtn.disabled = true;
+
+        try {
+
+            /* iPhone and iPad permission */
+
+            if (
+                typeof DeviceOrientationEvent
+                .requestPermission === "function"
+            ) {
+
+                const permission =
+                    await DeviceOrientationEvent
+                    .requestPermission();
+
+                if (permission !== "granted") {
+
+                    status.textContent =
+                        "Motion permission denied";
+
+                    return;
+
+                }
+
+            }
+
+            enabled = true;
+
+            receivedData = false;
+
+            recenter();
+
+            window.addEventListener(
+
+                "deviceorientation",
+                handleOrientation,
+                { passive: true }
+
+            );
+
+            tiltBtn.textContent =
+                "✦ Recenter Phone Tilt";
+
+            disableBtn.hidden = false;
+
+            status.textContent =
+                "Waiting for motion sensor";
+
+            animateTilt();
+
+            /* Detect unavailable sensor data */
+
+            sensorTimeout = setTimeout(() => {
+
+                if (!receivedData && enabled) {
+
+                    stopTilt();
+
+                    status.textContent =
+                        "No motion data. Check browser permissions.";
+
+                }
+
+            }, 5000);
+
+        } catch (error) {
+
+            stopTilt();
+
+            status.textContent =
+                "Unable to enable motion";
+
+            console.error(error);
+
+        } finally {
+
+            tiltBtn.disabled = false;
+
+        }
+
+    });
+
+    /* Disable button */
+
+    disableBtn.addEventListener(
+        "click",
+        stopTilt
+    );
+
+    /* Recalibrate when screen rotates */
+
+    window.addEventListener(
+        "orientationchange",
+        () => {
+
+            if (enabled) recenter();
+
+        }
+    );
+
+    if (window.screen.orientation) {
+
+        window.screen.orientation.addEventListener(
+            "change",
+            () => {
+
+                if (enabled) recenter();
+
+            }
+        );
+
+    }
+
+    /* Respect accessibility preferences */
+
+    reducedMotion.addEventListener(
+        "change",
+        event => {
+
+            if (event.matches) {
+
+                stopTilt();
+
+                motionControls.style.display = "none";
+
+            } else if (
+                navigator.maxTouchPoints > 0
+            ) {
+
+                motionControls.style.display = "flex";
+
+            }
+
+        }
+    );
+
+    /* Clean up when leaving the website */
+
+    window.addEventListener(
+        "pagehide",
+        stopTilt
+    );
+
+})();
+
+</script>
+
 </body>
 </html>
